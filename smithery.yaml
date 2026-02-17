@@ -1,0 +1,101 @@
+name: claudecodenavi-mcp
+displayName: ClaudeCodeNavi MCP
+description: Claude Code specialized community platform MCP server. Search and share snippets, prompts, Q&A, SOS requests, services, and MCP server listings directly from your AI coding assistant.
+version: "1.0.2"
+homepage: https://claudecodenavi.jp
+repository: https://github.com/saikiyusuke/claudecodenavi-mcp
+license: MIT
+author: ClaudeCodeNavi
+
+categories:
+  - developer-tools
+  - community
+  - productivity
+
+tags:
+  - claude-code
+  - snippets
+  - prompts
+  - community
+  - qa
+  - mcp-directory
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apiToken
+    properties:
+      apiToken:
+        type: string
+        description: ClaudeCodeNavi API token. Get yours at https://claudecodenavi.jp/settings/
+        default: ""
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["@claudecodenavi/mcp"],
+      env: {
+        CCN_API_TOKEN: config.apiToken
+      }
+    })
+
+tools:
+  - name: search_snippets
+    description: Search community Claude Code snippets by keyword or tag
+  - name: create_snippet
+    description: Create and share a new code snippet
+  - name: fork_snippet
+    description: Fork an existing snippet to customize it
+  - name: list_my_snippets
+    description: List your own snippets
+  - name: search_prompts
+    description: Search community system prompts
+  - name: create_prompt
+    description: Create and share a new prompt
+  - name: list_my_prompts
+    description: List your own prompts
+  - name: create_question
+    description: Post a question to the community Q&A
+  - name: create_answer
+    description: Answer a community question
+  - name: create_sos_request
+    description: Request urgent help from Claude Code experts
+  - name: list_available_sos
+    description: List open SOS requests available to accept
+  - name: accept_sos_request
+    description: Accept and respond to an SOS request
+  - name: create_service
+    description: List a Claude Code related service in the marketplace
+  - name: update_service
+    description: Update an existing service listing
+  - name: list_my_services
+    description: List your marketplace services
+  - name: search_mcp_servers
+    description: Search the MCP server directory
+  - name: publish_mcp_server
+    description: Publish an MCP server to the directory
+  - name: list_mcp_servers
+    description: List all MCP servers in the directory
+  - name: create_gallery_item
+    description: Add a code example to the gallery
+  - name: create_post
+    description: Publish a blog post
+  - name: update_post
+    description: Update a blog post
+  - name: list_my_posts
+    description: List your blog posts
+  - name: get_my_profile
+    description: Get your ClaudeCodeNavi profile
+  - name: get_seller_revenue
+    description: Check your marketplace revenue
+  - name: search_error_solutions
+    description: Search the error solution database
+  - name: save_error_solution
+    description: Save an error solution for the community
+  - name: search_solutions
+    description: Search general solutions and how-tos
+  - name: check_connection
+    description: Check API connection status
+  - name: check_purchase
+    description: Check purchase status for premium content
