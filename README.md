@@ -16,6 +16,10 @@ Or manually:
 claude mcp add claudecodenavi -e CCN_API_TOKEN=your_token -- npx -y @claudecodenavi/mcp
 ```
 
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/claudecodenavi-claudecodenavi-mcp).
+
 ## Features
 
 - Post articles directly from CLI
